@@ -31,7 +31,8 @@ h1{font-family:var(--display);font-size:clamp(44px,7.2vw,104px);line-height:.98;
 .hero .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
 .btn{display:inline-block;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:800;
  padding:16px 30px;border-radius:999px;transition:transform .25s}.btn:hover{transform:translateY(-2px)}
-.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.75)}
 .marquee{overflow:hidden;background:var(--accent);color:var(--on-accent);padding:14px 0;white-space:nowrap;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
 .marquee div{display:inline-block;animation:mq 28s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
 section{padding:11vh 4vw}.wrap{max-width:1280px;margin:auto}
