@@ -14,3 +14,11 @@ Maison de 177 m² à Meyzieu (avenue du Carreau, 69330), 10 voyageurs, 5 chambre
 - [Annonce Airbnb](https://www.airbnb.fr/rooms/1832960528518492422)
 - [Annonce Booking.com, notée 10/10](https://www.booking.com/hotel/fr/villa-ldlc-groupama-stadium-lac-miribel-jardin.fr.html)
 - Contact voyageurs : contact@carredhotes.fr
+
+## Villa Soleil Printemps, English version
+177 m² house in Meyzieu near Lyon, 10 guests, 5 bedrooms, 1 bathroom and 2 shower rooms, private garden, private parking for 2 cars with EV charging. LDLC Arena 1.9 km, FIDUCIAL Astéria 2.0 km, Groupama Stadium 2.6 km, Lac des Eaux Bleues in Grand Parc Miribel Jonage 6.9 km. Self check-in from 4:00 pm, check-out by 10:00 am. Rate for 1 guest then +€15 per night per additional guest, cleaning €79, €1,000 security deposit as card pre-authorisation, full payment by card via Stripe, non-refundable stay.
+- [The villa and direct booking](https://carredhotes.fr/en/villa-soleil-printemps/)
+- [Near Groupama Stadium](https://carredhotes.fr/en/villa-soleil-printemps/groupama-stadium/)
+- [Near LDLC Arena](https://carredhotes.fr/en/villa-soleil-printemps/ldlc-arena/)
+- [Near FIDUCIAL Astéria](https://carredhotes.fr/en/villa-soleil-printemps/fiducial-asteria/)
+- [Near Lake Miribel](https://carredhotes.fr/en/villa-soleil-printemps/lac-de-miribel/)
