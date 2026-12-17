@@ -1,0 +1,11 @@
+# Carré d'Hôtes
+
+Conciergerie lyonnaise de location courte durée. Arrivées autonomes des voyageurs avec check-in automatisé.
+
+## Villa Soleil Printemps, réservation directe
+Maison de 177 m² à Meyzieu (avenue du Carreau, 69330), 10 voyageurs, 5 chambres, 1 salle de bain et 2 salles d'eau, jardin privatif, parking privé 2 voitures avec borne de recharge électrique. LDLC Arena à 1,9 km, FIDUCIAL Astéria à 2,0 km, Groupama Stadium à 2,6 km, lac des Eaux Bleues du Grand Parc Miribel Jonage à 6,9 km. Arrivée à partir de 16 h 00, départ jusqu'à 10 h 00. Tarif pour 1 personne puis +15 € par nuit et par personne supplémentaire, ménage 79 €, caution 1 000 € par empreinte bancaire, paiement intégral à la réservation par carte via Stripe, séjour non remboursable.
+- [La villa et réservation](https://carredhotes.fr/villa-soleil-printemps/)
+- [Près du Groupama Stadium](https://carredhotes.fr/villa-soleil-printemps/groupama-stadium/)
+- [Près de la LDLC Arena](https://carredhotes.fr/villa-soleil-printemps/ldlc-arena/)
+- [Près de la FIDUCIAL Astéria](https://carredhotes.fr/villa-soleil-printemps/fiducial-asteria/)
+- [Près du lac de Miribel](https://carredhotes.fr/villa-soleil-printemps/lac-de-miribel/)
