@@ -72,6 +72,16 @@ footer a{text-decoration:none;opacity:.85}footer a:hover{opacity:1;color:var(--a
 footer .legal{max-width:1280px;margin:48px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.18);
  display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13px;opacity:.75}
 @media(max-width:820px){footer .wrap{grid-template-columns:1fr}}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
+.contact form{display:grid;gap:14px}
+.contact label{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.contact input,.contact textarea{width:100%;margin-top:6px;padding:15px 16px;border:1.5px solid var(--line);border-radius:8px;
+ background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.contact input:focus,.contact textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.contact .hp{position:absolute;left:-9999px}
+.contact .ok{display:none;font-weight:700;color:var(--accent)}
+@media(max-width:820px){.contact{grid-template-columns:1fr}}
 .stickybook{display:none}
 @media(max-width:820px){.top nav a:not(.book){display:none}.split{grid-template-columns:1fr}
  .split img{height:52vh}.c7,.c5,.c4{grid-column:span 12;height:46vh}
@@ -83,7 +93,7 @@ footer .legal{max-width:1280px;margin:48px auto 0;padding-top:24px;border-top:1p
 <body>
 <header class="top"><div class="bar"><a class="brand" href=""><img src="images/logo-carre-d-hotes-nav.png" alt="Logo Carré d'Hôtes"><span>Carré d'Hôtes<small>Villa Soleil Printemps</small></span></a>
 <nav><a href="groupama-stadium/">Groupama Stadium</a><a href="ldlc-arena/">LDLC Arena</a>
-<a href="fiducial-asteria/">FIDUCIAL Astéria</a><a href="lac-de-miribel/">Lac de Miribel</a>
+<a href="fiducial-asteria/">FIDUCIAL Astéria</a><a href="lac-de-miribel/">Lac de Miribel</a><a href="#contact">Contact</a>
 <a class="book" href="reserver/">Réserver</a></nav></div></header>
 <section class="hero" style="padding:0"><img class="ph" src="images/villa-soleil-printemps-jardin-meyzieu.webp" srcset="images/villa-soleil-printemps-jardin-meyzieu-800.webp 800w, images/villa-soleil-printemps-jardin-meyzieu.webp 1600w" sizes="100vw" fetchpriority="high" alt="La Villa Soleil Printemps et son jardin privatif à Meyzieu">
 <div class="shade"></div><div class="in"><div class="eyebrow">Villa Soleil Printemps · Meyzieu</div><h1>Villa Soleil Printemps : le groupe entier, une seule maison</h1><p>Cinq chambres, un jardin, une cuisine pour dix, à 25 minutes à pied de la LDLC Arena et 10 minutes en voiture du lac de Miribel.</p>
@@ -118,6 +128,29 @@ footer .legal{max-width:1280px;margin:48px auto 0;padding-top:24px;border-top:1p
 <details><summary>Paiement, caution, annulation</summary><p>Paiement intégral à la réservation par carte bancaire via Stripe. Caution de 1 000 € par empreinte bancaire, non débitée sans dommage constaté. Le séjour est non remboursable.</p></details>
 <details><summary>Serviettes, animaux, tabac</summary><p>Linge de lit et serviettes de bain fournis. Animaux interdits pour des raisons d'hygiène. Tabac strictement interdit à l'intérieur, cendrier à disposition dans le jardin.</p></details>
 </div></section>
+<section id="contact"><div class="wrap contact"><div>
+<h2>Une question avant de réserver ?</h2>
+<p class="lead">Dates, chambres, arrivée tardive après un concert, lit bébé, borne de recharge : écrivez-nous, c'est Anthony, chargé des voyageurs chez Carré d'Hôtes, qui vous répond.</p>
+<p class="lead">Vous préférez l'e-mail direct : <a href="mailto:contact@carredhotes.fr?subject=Villa%20Soleil%20Printemps">contact@carredhotes.fr</a></p>
+</div>
+<form id="contact-form" novalidate>
+<input type="hidden" name="type" value="contact">
+<input type="hidden" name="sujet" value="Je suis voyageur — Villa Soleil Printemps">
+<input class="hp" type="text" name="site_web" tabindex="-1" autocomplete="off">
+<label>Votre nom<input name="nom" required autocomplete="name" placeholder="Prénom et nom"></label>
+<label>Votre e-mail<input name="email" type="email" required autocomplete="email" placeholder="vous@exemple.fr"></label>
+<label>Votre message<textarea name="message" rows="5" required placeholder="Vos dates, le nombre de voyageurs, et votre question…"></textarea></label>
+<button class="btn" type="submit" style="border:0;cursor:pointer;font:inherit">Envoyer ma question</button>
+<p class="ok" id="contact-ok">Message envoyé, merci. Anthony vous répond par e-mail.</p>
+<p class="ok" id="contact-ko" style="color:#c0392b">L'envoi a échoué. Écrivez-nous à contact@carredhotes.fr.</p>
+</form></div></section>
+<script>document.getElementById('contact-form').addEventListener('submit',async e=>{e.preventDefault();
+const f=e.target,b=f.querySelector('button');b.disabled=true;b.textContent='Envoi…';
+try{const r=await fetch('../envoi.php',{method:'POST',body:new FormData(f)});
+const j=await r.json();if(!j.ok)throw 0;
+f.querySelectorAll('label,button').forEach(el=>el.style.display='none');
+document.getElementById('contact-ok').style.display='block';}
+catch(_){document.getElementById('contact-ko').style.display='block';b.disabled=false;b.textContent='Envoyer ma question';}});</script>
 <section class="dark"><div class="wrap"><h2>Vos dates sont peut-être encore libres</h2>
 <p class="lead">Paiement intégral par carte via Stripe, caution de 1 000 € par empreinte, séjour non remboursable. Le calendrier donne le total exact, taxe de séjour comprise, avant tout paiement.</p>
 <p style="margin-top:34px"><a class="btn" href="reserver/">Ouvrir le calendrier de réservation</a></p></div></section>
