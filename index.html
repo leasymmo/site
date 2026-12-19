@@ -1665,17 +1665,6 @@
 
 </div>
 <p aria-live="polite" class="sim-comparable" id="simComparable"></p>
-<div class="sim-field">
-<span class="sim-plan-label">Formule</span>
-<div aria-label="Choisir la formule" class="sim-plan-cards" role="group">
-<button aria-pressed="false" class="sim-plan-card" id="simSer" type="button">
-<strong>S&eacute;r&eacute;nit&eacute;</strong><span class="plan-rate">20 % TTC</span>
-</button>
-<button aria-pressed="true" class="sim-plan-card" id="simExc" type="button">
-<span class="plan-tag">Le plus choisi</span><strong>Excellence</strong><span class="plan-rate">25 % TTC</span>
-</button>
-</div>
-</div>
 <div class="sim-modal-launch sim-refine-launch">
   <span class="sim-modal-launch-title">Personnaliser les hypothèses</span>
   <button aria-haspopup="dialog" aria-controls="simAssumptionsDialog" class="sim-modal-open" id="openSimAssumptions" type="button">Ajuster les paramètres <span aria-hidden="true">↗</span></button>
@@ -1703,13 +1692,9 @@
 <span>Revenus locatifs estimés</span>
 <strong><span id="simGross">&mdash;</span> / an</strong>
 </div>
-<div class="sim-summary-row sim-summary-services">
-<span class="sim-services-summary-label"><span><span aria-hidden="true" class="sparkle">✦</span>Valeur des services inclus</span><button class="sim-services-open" id="openServiceValues" type="button">Modifier l’estimation <span aria-hidden="true">↗</span></button></span>
-<strong id="simServicesSummary">&mdash;</strong>
-</div>
 <div class="sim-hero-result">
-<span>Votre revenu net estimé avec Carré d’Hôtes</span>
-<strong><span id="simTrueNet">&mdash;</span><small> / an</small></strong>
+<span>Votre revenu net estimé, avant frais de conciergerie</span>
+<strong><span id="simNetResult">&mdash;</span><small> / an</small></strong>
 </div>
 <p class="sim-reassurance">Sans engagement &bull; Pr&eacute;avis 2 mois &bull; 0 &euro; de frais sur vos r&eacute;servations directes</p>
 <div class="sim-modal-launch sim-calc-launch">
@@ -1731,50 +1716,10 @@
 </div>
 <strong id="simTouristTaxAmount">&mdash;</strong>
 </div>
-<div class="sim-row"><span>Montant net</span><strong id="simNetAmount">&mdash;</strong></div>
-<div class="sim-row">
-<div class="sim-row-main">
-<span>Commission Carr&eacute; d'H&ocirc;tes</span>
-<small>Calcul&eacute;e sur le montant net &middot; <span id="simFeeRate">25 % &mdash; Excellence</span></small>
-</div>
-<strong id="simFee">&mdash;</strong>
-</div>
-<div class="sim-row">
-<div class="sim-row-main"><span>Revenu net apr&egrave;s commission</span><small>Avant valorisation des services inclus</small></div>
-<strong id="simNet">&mdash;</strong>
-</div>
+<div class="sim-row"><span>Revenu net avant frais de conciergerie</span><strong id="simNetAmount">&mdash;</strong></div>
 <div class="sim-row"><span>M&eacute;nage &amp; blanchisserie</span><strong>0 &euro; &mdash; pay&eacute;s par le voyageur</strong></div>
 
 <p class="sim-note" id="simNote"></p>
-</div></div>
-<div class="sim-services-placeholder" id="serviceValuesPlaceholder" aria-hidden="true"><div class="sim-services">
-<p class="sim-services-intro">Les montants ci-dessous sont indicatifs et constituent une estimation de la valeur annuelle des services inclus. Vous pouvez les ajuster pour affiner votre simulation.</p>
-<div class="sim-service-row">
-<label for="svcPhoto">Séance photo professionnelle <small>Offerts la 1re ann&eacute;e</small></label>
-<input aria-label="Valeur de la séance photo professionnelle" class="sim-service-input" id="svcPhoto" max="250" min="0" step="10" type="range" value="150"/>
-<output id="svcPhotoOut">150 &euro;</output>
-</div>
-<div class="sim-service-row">
-<label for="svcMaintenance">Petite maintenance</label>
-<input aria-label="Valeur annuelle de la petite maintenance" class="sim-service-input" id="svcMaintenance" max="700" min="0" step="25" type="range" value="400"/>
-<output id="svcMaintenanceOut">350 &euro; / an</output>
-</div>
-<div class="sim-service-row">
-<label for="svcRestock">Vaisselle, ampoules et piles remplac&eacute;s</label>
-<input aria-label="Valeur annuelle de la vaisselle, des ampoules et des piles remplacés" class="sim-service-input" id="svcRestock" max="320" min="0" step="10" type="range" value="120"/>
-<output id="svcRestockOut">120 &euro; / an</output>
-</div>
-<div class="sim-service-row">
-<label for="svcDeepClean">M&eacute;nages de fond <small>Valeur annuelle indicative</small></label>
-<input aria-label="Valeur annuelle des ménages de fond" class="sim-service-input" id="svcDeepClean" max="700" min="0" step="5" type="range" value="75"/>
-<output id="svcDeepCleanOut">75 &euro; / an</output>
-</div>
-<div class="sim-service-row">
-<label for="svcWelcome">Cadeau de bienvenue local haut de gamme</label>
-<input aria-label="Valeur annuelle du cadeau de bienvenue local haut de gamme" class="sim-service-input" id="svcWelcome" max="240" min="0" step="10" type="range" value="120"/>
-<output id="svcWelcomeOut">120 &euro; / an</output>
-</div>
-<p class="sim-services-note" id="simServicesNote">Avec Excellence, ces services sont inclus dans votre formule : leur valeur (860 &euro;/an) s'ajoute &agrave; votre revenu net.</p>
 </div></div>
 <dialog aria-labelledby="simAssumptionsTitle" class="offer-details-dialog sim-config-dialog" id="simAssumptionsDialog">
   <div class="offer-details-panel">
@@ -1788,23 +1733,6 @@
     <div class="offer-details-top"><div><p class="eyebrow">DÉTAIL DE L’ESTIMATION</p><h3 id="simCalculationTitle">Comprendre le calcul</h3><p class="service-values-lead">Retrouvez les frais et les hypothèses utilisés pour établir votre estimation.</p></div><button aria-label="Fermer le détail du calcul" class="offer-details-close" id="closeSimCalculation" type="button">×</button></div>
     <div class="sim-config-content" id="simCalculationContent"></div>
     <div class="service-values-bottom"><span>Les montants reflètent les paramètres actuels.</span><button class="btn" id="doneSimCalculation" type="button">Terminer</button></div>
-  </div>
-</dialog>
-<dialog aria-labelledby="serviceValuesTitle" class="offer-details-dialog service-values-dialog" id="serviceValuesDialog">
-  <div class="offer-details-panel">
-    <div class="offer-details-top">
-      <div>
-        <p class="eyebrow">ESTIMATION INDICATIVE</p>
-        <h3 id="serviceValuesTitle">La valeur estimée des services inclus</h3>
-        <p class="service-values-lead">Ces montants sont des estimations annuelles, données à titre indicatif. Ajustez-les pour personnaliser votre simulation.</p>
-      </div>
-      <button aria-label="Fermer l’estimation des services" class="offer-details-close" id="closeServiceValues" type="button">×</button>
-    </div>
-    <div class="service-values-content" id="serviceValuesContent"></div>
-    <div class="service-values-bottom">
-      <span>Les valeurs modifiées mettent à jour votre simulation.</span>
-      <button class="btn" id="doneServiceValues" type="button">Terminer</button>
-    </div>
   </div>
 </dialog>
 <p class="sim-source">Estimations bas&eacute;es sur 849 s&eacute;jours v&eacute;rifi&eacute;s (donn&eacute;es SuperHote + Booking).</p>
@@ -1823,13 +1751,11 @@
 <input id="leadSurface" name="surface_m2" type="hidden"/>
 <input id="leadPrice" name="prix_par_nuit" type="hidden"/>
 <input id="leadOcc" name="occupation" type="hidden"/>
-<input id="leadPlan" name="formule" type="hidden"/>
 <input id="leadGross" name="revenu_brut_estime" type="hidden"/>
 <input id="leadPlatformFee" name="frais_plateforme" type="hidden"/>
 <input id="leadTouristTax" name="taxe_sejour" type="hidden"/>
 <input id="leadNetAmount" name="montant_net" type="hidden"/>
 <input id="leadNet" name="revenu_net_estime" type="hidden"/>
-<input id="leadServiceValue" name="valeur_services_inclus" type="hidden"/>
 <input aria-hidden="true" autocomplete="off" class="hp-field" id="leadSiteWeb" name="site_web" tabindex="-1" type="text"/>
 <button class="btn" type="submit">Recevoir mon estimation <span aria-hidden="true">→</span></button>
 <p class="lead-privacy" id="leadPrivacy">Sans engagement. Votre adresse sera utilisée pour répondre à votre demande.</p>
@@ -2240,7 +2166,6 @@
       var FALLBACK_LYON_2 = 72.7375;
       var FALLBACK_LYON_4 = 94.025;
       var FALLBACK_PARK = 81.6625;
-      var rate = 0.25, rateName = 'Excellence (25 %)';
       var currentZone = 'Autre / hors zone';
       var currentAddress = '';
       var simAddress = document.getElementById('simAddress');
@@ -2253,8 +2178,7 @@
       var simOcc = document.getElementById('simOcc');
       var simPlatform = document.getElementById('simPlatform');
       var simComparable = document.getElementById('simComparable');
-      var serviceInputs = document.querySelectorAll('.sim-service-input');
-      var latestGross = 0, latestPlatformFee = 0, latestTouristTax = 0, latestNetAmount = 0, latestFee = 0, latestNet = 0, latestServiceValue = 0, latestTrueNet = 0;
+      var latestGross = 0, latestPlatformFee = 0, latestTouristTax = 0, latestNetAmount = 0;
 
       function fmt(n) {
         return n.toLocaleString('fr-FR', { maximumFractionDigits: 0 }) + ' €';
@@ -2266,23 +2190,6 @@
         return value === '1' || value === '2' ? '2' : '4';
       }
 
-      function applyServiceDefaults() {
-        var sleeps = simSleeps.value === '6 et +' ? 6 : Number(simSleeps.value);
-        var photo = sleeps <= 2 ? 150 : (sleeps <= 4 ? 200 : 250);
-        var maintenance = sleeps <= 2 ? 400 : (sleeps <= 4 ? 550 : 700);
-        var restock = sleeps <= 2 ? 120 : (sleeps <= 4 ? 220 : 320);
-        var deepClean = sleeps <= 2 ? 75 : (sleeps === 3 ? 100 : (sleeps <= 5 ? 130 : 170));
-        var defaults = {
-          svcPhoto: photo,
-          svcMaintenance: maintenance,
-          svcRestock: restock,
-          svcDeepClean: deepClean
-        };
-        Object.keys(defaults).forEach(function (id) {
-          var input = document.getElementById(id);
-          if (input) input.value = String(defaults[id]);
-        });
-      }
       function surfaceValue() {
         return null;
       }
@@ -2353,10 +2260,9 @@
           simComparable.textContent = '';
           simComparable.classList.remove('show');
         }
-        applyServiceDefaults();
-      runSim();
+        runSim();
       }
-      function syncLeadFields(price, occ, gross, platformFee, touristTax, netAmount, net, serviceValue) {
+      function syncLeadFields(price, occ, gross, platformFee, touristTax, netAmount) {
         var surface = surfaceValue();
         document.getElementById('leadAddress').value = currentAddress || simAddress.value.trim();
         document.getElementById('leadZone').value = currentZone;
@@ -2364,13 +2270,11 @@
         document.getElementById('leadSurface').value = surface === null ? '' : String(surface);
         document.getElementById('leadPrice').value = fmtDecimal(price, 2) + ' €';
         document.getElementById('leadOcc').value = fmtDecimal(occ, 1) + ' %';
-        document.getElementById('leadPlan').value = rateName;
         document.getElementById('leadGross').value = fmt(gross);
         document.getElementById('leadPlatformFee').value = fmt(platformFee);
         document.getElementById('leadTouristTax').value = fmt(touristTax);
         document.getElementById('leadNetAmount').value = fmt(netAmount);
-        document.getElementById('leadNet').value = fmt(net);
-        document.getElementById('leadServiceValue').value = fmt(serviceValue);
+        document.getElementById('leadNet').value = fmt(netAmount);
       }
       function touristTaxAnnual(price, nights) {
         return nights * (Math.round(Math.min(price * 0.055, 10.78) * 100) / 100);
@@ -2392,46 +2296,17 @@
         var platformFee = gross * platformRate / 100;
         var touristTax = touristTaxAnnual(price, nights);
         var netAmount = gross - platformFee - touristTax;
-        var fee = netAmount * rate;
-        var net = netAmount - fee;
-        var isExcellence = rate === 0.25;
-        var serviceValue = 0;
-        serviceInputs.forEach(function (input) {
-          var value = +input.value;
-          var output = document.getElementById(input.id + 'Out');
-          input.disabled = !isExcellence;
-          output.textContent = isExcellence
-            ? fmt(value) + (input.id === 'svcPhoto' ? '' : ' / an')
-            : 'Non inclus (0 €)';
-          if (isExcellence) serviceValue += value;
-        });
-        var trueNet = net + serviceValue;
-        document.getElementById('simServicesSummary').textContent = isExcellence
-          ? '+ ' + fmt(serviceValue) + ' / an'
-          : 'Non inclus';
-        document.getElementById('simServicesNote').textContent = isExcellence
-          ? 'Avec Excellence, ces services sont inclus dans votre formule : leur valeur (' + fmt(serviceValue) + '/an) s\'ajoute à votre revenu net.'
-          : 'Avec Sérénité, ces services ne sont pas inclus dans votre formule.';
         latestGross = gross;
         latestPlatformFee = platformFee;
         latestTouristTax = touristTax;
         latestNetAmount = netAmount;
-        latestFee = fee;
-        latestNet = net;
-        latestServiceValue = serviceValue;
-        latestTrueNet = trueNet;
         document.getElementById('simGross').textContent = fmt(gross);
         document.getElementById('simPlatformFee').textContent = '− ' + fmt(platformFee);
         document.getElementById('simTouristTaxAmount').textContent = '− ' + fmt(touristTax);
         document.getElementById('simNetAmount').textContent = fmt(netAmount);
-        document.getElementById('simFeeRate').textContent = (rate * 100) + ' % — ' + rateName.replace(/ \(.*\)/, '');
-        document.getElementById('simFee').textContent = '− ' + fmt(fee);
-        document.getElementById('simNet').textContent = fmt(net);
-        document.getElementById('simTrueNet').textContent = fmt(trueNet);
-        document.getElementById('simNote').textContent = isExcellence
-          ? 'Votre revenu net estimé : environ ' + fmt(trueNet / 12) + ' par mois, services valorisés inclus.'
-          : 'Votre revenu net estimé : environ ' + fmt(trueNet / 12) + ' par mois, services Excellence non inclus.';
-        syncLeadFields(price, occ, gross, platformFee, touristTax, netAmount, net, serviceValue);
+        document.getElementById('simNetResult').textContent = fmt(netAmount);
+        document.getElementById('simNote').textContent = 'Votre revenu net estimé : environ ' + fmt(netAmount / 12) + ' par mois, avant frais de conciergerie.';
+        syncLeadFields(price, occ, gross, platformFee, touristTax, netAmount);
       }
       var addressTimer = null;
       var addressController = null;
@@ -2492,22 +2367,10 @@
       simAddress.addEventListener('blur', function () {
         commitAddress(simAddress.value, postalFromText(simAddress.value));
       });
-      simSleeps.addEventListener('change', function () { applyServiceDefaults(); applySegment(); });
+      simSleeps.addEventListener('change', applySegment);
       simPrice.addEventListener('input', runSim);
       simOcc.addEventListener('input', runSim);
       simPlatform.addEventListener('input', runSim);
-      serviceInputs.forEach(function (input) { input.addEventListener('input', runSim); });
-      var btnSer = document.getElementById('simSer'), btnExc = document.getElementById('simExc');
-      btnSer.addEventListener('click', function () {
-        rate = 0.20; rateName = 'Sérénité (20 %)';
-        btnSer.setAttribute('aria-pressed', 'true'); btnExc.setAttribute('aria-pressed', 'false');
-        runSim();
-      });
-      btnExc.addEventListener('click', function () {
-        rate = 0.25; rateName = 'Excellence (25 %)';
-        btnExc.setAttribute('aria-pressed', 'true'); btnSer.setAttribute('aria-pressed', 'false');
-        runSim();
-      });
       applySegment();
 
       /* ----- Envoi direct des formulaires -----
@@ -2553,15 +2416,11 @@
           surface: surface === null ? '' : surface.toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' m\u00b2',
           prix_nuit: document.getElementById('simPriceOut').textContent,
           occupation: document.getElementById('simOccOut').textContent,
-          formule: rateName,
           revenu_brut: fmt(latestGross),
           frais_plateforme: fmt(latestPlatformFee) + ' (' + document.getElementById('simPlatformOut').textContent + ')',
           taxe_sejour: fmt(latestTouristTax),
           montant_net: fmt(latestNetAmount),
-          commission: fmt(latestFee),
-          revenu_net: fmt(latestNet),
-          valeur_services: fmt(latestServiceValue),
-          revenu_net_net: fmt(latestTrueNet),
+          revenu_net_avant_frais_conciergerie: fmt(latestNetAmount),
           site_web: document.getElementById('leadSiteWeb').value
         };
         bouton.disabled = true;
@@ -2771,46 +2630,6 @@
         }
       })();
 
-
-      // Valeur des services : ouvrir une modale sans dupliquer les curseurs ni leurs identifiants.
-      (function () {
-        var dialog = document.getElementById('serviceValuesDialog');
-        var open = document.getElementById('openServiceValues');
-        var close = document.getElementById('closeServiceValues');
-        var done = document.getElementById('doneServiceValues');
-        var content = document.getElementById('serviceValuesContent');
-        var placeholder = document.getElementById('serviceValuesPlaceholder');
-        var services = document.querySelector('.sim-services');
-        if (!dialog || !open || !close || !done || !content || !placeholder || !services) return;
-        var home = services.parentNode;
-        var next = services.nextSibling;
-        function openDialog() {
-          content.appendChild(services);
-          if (typeof dialog.showModal === 'function') dialog.showModal();
-          else dialog.setAttribute('open', '');
-          document.body.classList.add('no-scroll');
-          close.focus();
-        }
-        function closeDialog() {
-          if (typeof dialog.close === 'function' && dialog.open) dialog.close();
-          else dialog.removeAttribute('open');
-          if (next && next.parentNode === home) home.insertBefore(services, next);
-          else home.appendChild(services);
-          document.body.classList.remove('no-scroll');
-          open.focus();
-        }
-        open.addEventListener('click', openDialog);
-        close.addEventListener('click', closeDialog);
-        done.addEventListener('click', closeDialog);
-        dialog.addEventListener('click', function (event) {
-          if (event.target === dialog) closeDialog();
-        });
-        dialog.addEventListener('cancel', function () {
-          if (next && next.parentNode === home) home.insertBefore(services, next);
-          else home.appendChild(services);
-          document.body.classList.remove('no-scroll');
-        });
-      })();
 
       // Les réglages et le détail du calcul s’ouvrent dans des modales, sans dupliquer les éléments interactifs.
       (function () {
