@@ -30,6 +30,8 @@
 <meta content="Carr&eacute; d'H&ocirc;tes &mdash; Conciergerie &agrave; Lyon" property="og:site_name"/>
 <meta content="Conciergerie &agrave; Lyon pour location courte dur&eacute;e | Carr&eacute; d&rsquo;H&ocirc;tes" property="og:title"/>
 <meta content="Confiez votre logement à une équipe lyonnaise : accompagnement, arrivées autonomes des voyageurs et entretien de votre location courte durée. Estimez gratuitement son potentiel." property="og:description"/>
+<link href="https://carredhotes.fr/" rel="canonical"/>
+<meta content="https://carredhotes.fr/" property="og:url"/>
 <meta content="/assets/ea4291d1826677bd.webp" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 
@@ -2055,7 +2057,66 @@
         if (seg === 'index.html') return 'accueil';
         return ROUTE_IDS.indexOf(seg) !== -1 ? seg : '';
       }
+      /* ----- Titre, meta, canonical et og:url propres à chaque route -----
+         Le fichier servi est le même pour toutes les URL propres : ces
+         balises sont donc posées au chargement selon la route, puis mises
+         à jour à chaque navigation. Les URL canoniques pointent toujours
+         vers la production, y compris depuis l'aperçu /dev. */
+      var ROUTE_META = {
+        accueil: {
+          title: 'Conciergerie \u00e0 Lyon pour location courte dur\u00e9e | Carr\u00e9 d\u2019H\u00f4tes',
+          description: 'Conciergerie \u00e0 Lyon pour votre location courte dur\u00e9e : accompagnement Airbnb et Booking, arriv\u00e9es autonomes des voyageurs, m\u00e9nage h\u00f4telier et optimisation des revenus. Estimez gratuitement le potentiel de votre logement.'
+        },
+        logements: {
+          title: 'Nos logements en location courte dur\u00e9e \u00e0 Lyon | Carr\u00e9 d\u2019H\u00f4tes',
+          description: 'D\u00e9couvrez les logements accompagn\u00e9s par Carr\u00e9 d\u2019H\u00f4tes \u00e0 Lyon et Villeurbanne : studios, appartements et maison, entretenus comme les n\u00f4tres, arriv\u00e9es autonomes des voyageurs.'
+        },
+        methode: {
+          title: 'Notre m\u00e9thode d\u2019accompagnement des propri\u00e9taires | Carr\u00e9 d\u2019H\u00f4tes',
+          description: 'Comment Carr\u00e9 d\u2019H\u00f4tes prend en charge votre location courte dur\u00e9e \u00e0 Lyon : annonce optimis\u00e9e, arriv\u00e9es autonomes des voyageurs, m\u00e9nage h\u00f4telier, suivi 7j/7.'
+        },
+        offres: {
+          title: 'Nos offres de conciergerie \u00e0 Lyon \u2014 S\u00e9r\u00e9nit\u00e9 20 % et Excellence 25 % | Carr\u00e9 d\u2019H\u00f4tes',
+          description: 'Deux formules de conciergerie \u00e0 Lyon : S\u00e9r\u00e9nit\u00e9 20 % et Excellence 25 % TTC, sans engagement. Comparez les services inclus pour votre location courte dur\u00e9e.'
+        },
+        simulateur: {
+          title: 'Estimez les revenus de votre logement \u00e0 Lyon | Carr\u00e9 d\u2019H\u00f4tes',
+          description: 'Simulez gratuitement les revenus de votre location courte dur\u00e9e \u00e0 Lyon, \u00e0 partir des donn\u00e9es r\u00e9elles de nos logements accompagn\u00e9s.'
+        },
+        temoignages: {
+          title: 'Avis de nos propri\u00e9taires et voyageurs | Carr\u00e9 d\u2019H\u00f4tes',
+          description: 'Ce que disent les propri\u00e9taires qui confient leur logement \u00e0 Carr\u00e9 d\u2019H\u00f4tes, conciergerie de location courte dur\u00e9e \u00e0 Lyon.'
+        },
+        faq: {
+          title: 'Questions fr\u00e9quentes \u2014 conciergerie \u00e0 Lyon | Carr\u00e9 d\u2019H\u00f4tes',
+          description: 'Commission, engagement, m\u00e9nage, arriv\u00e9es des voyageurs : les r\u00e9ponses aux questions fr\u00e9quentes des propri\u00e9taires en location courte dur\u00e9e \u00e0 Lyon.'
+        },
+        contact: {
+          title: 'Contact \u2014 parlons de votre logement | Carr\u00e9 d\u2019H\u00f4tes',
+          description: 'Une question sur la conciergerie de votre location courte dur\u00e9e \u00e0 Lyon ? Contactez l\u2019\u00e9quipe Carr\u00e9 d\u2019H\u00f4tes, r\u00e9ponse rapide d\u2019un associ\u00e9.'
+        },
+        reservation: {
+          title: 'R\u00e9server un s\u00e9jour \u00e0 Lyon | Carr\u00e9 d\u2019H\u00f4tes',
+          description: 'R\u00e9servez en direct votre s\u00e9jour \u00e0 Lyon ou Villeurbanne dans un logement accompagn\u00e9 par Carr\u00e9 d\u2019H\u00f4tes : arriv\u00e9es autonomes des voyageurs, m\u00e9nage h\u00f4telier, meilleurs tarifs en direct.'
+        }
+      };
+      function applyRouteMeta(id) {
+        var meta = ROUTE_META[id] || ROUTE_META.accueil;
+        var url = 'https://carredhotes.fr/' + (!id || id === 'accueil' ? '' : id);
+        document.title = meta.title;
+        var desc = document.querySelector('meta[name="description"]');
+        if (desc) desc.setAttribute('content', meta.description);
+        var canonical = document.querySelector('link[rel="canonical"]');
+        if (canonical) canonical.setAttribute('href', url);
+        var ogUrl = document.querySelector('meta[property="og:url"]');
+        if (ogUrl) ogUrl.setAttribute('content', url);
+        var ogTitle = document.querySelector('meta[property="og:title"]');
+        if (ogTitle) ogTitle.setAttribute('content', meta.title);
+        var ogDesc = document.querySelector('meta[property="og:description"]');
+        if (ogDesc) ogDesc.setAttribute('content', meta.description);
+      }
       function pushRoute(id) {
+        applyRouteMeta(id);
         var url = routeUrl(id);
         if (window.location.pathname !== url) {
           window.history.pushState(null, '', url);
@@ -2142,6 +2203,7 @@
 
       function syncViewFromLocation() {
         var id = routeIdFromLocation();
+        applyRouteMeta(id);
         if (id === 'reservation') {
           showBooking();
         } else if (bookingOpen) {
