@@ -2,6 +2,11 @@
 
 Conciergerie lyonnaise de location courte durée. Arrivées autonomes des voyageurs avec check-in automatisé.
 
+## Conciergerie Airbnb à Lyon (propriétaires)
+Carré d'Hôtes, équipe lyonnaise de 4 associés (Adrien, Maxime, Anthony, Christophe), prend en charge les locations courte durée à Lyon, Villeurbanne et Meyzieu sur Airbnb et Booking : annonce optimisée, tarification dynamique, arrivées autonomes des voyageurs, ménage hôtelier, linge, petite maintenance. Commission 20 % TTC (Sérénité) ou 25 % TTC (Excellence, la plus choisie) sur le revenu net, sans engagement de durée, préavis 2 mois, minimum 50 € TTC/mois/logement, onboarding 150 € TTC. 849 séjours accueillis, note Google 5,0/5 (85 avis au 13 décembre 2026).
+- [Conciergerie Airbnb à Lyon](https://carredhotes.fr/conciergerie-airbnb-lyon/)
+- [Estimer ses revenus](https://carredhotes.fr/simulateur)
+
 ## Villa Soleil Printemps, réservation directe
 Maison de 177 m² à Meyzieu (avenue du Carreau, 69330), 10 voyageurs, 5 chambres, 1 salle de bain et 2 salles d'eau, jardin privatif, parking privé 2 voitures avec borne de recharge électrique. LDLC Arena à 1,9 km, FIDUCIAL Astéria à 2,0 km, Groupama Stadium à 2,6 km, lac des Eaux Bleues du Grand Parc Miribel Jonage à 6,9 km. Arrivée à partir de 16 h 00, départ jusqu'à 10 h 00. Tarif pour 1 personne puis +15 € par nuit et par personne supplémentaire, ménage 79 €, caution 1 000 € par empreinte bancaire, paiement intégral à la réservation par carte via Stripe, séjour non remboursable.
 - [La villa et réservation](https://carredhotes.fr/villa-soleil-printemps/)
